@@ -1,0 +1,97 @@
+workflows:
+  ios-firebase-workflow:
+    name: iOS Firebase Build & Distribution
+    max_build_duration: 120
+    instance_type: mac_mini_m1
+    environment:
+      groups:
+        - app_store_credentials # Add your App Store Connect API key here
+        - firebase_credentials    # Add Firebase token here (optional, for auto-upload)
+      vars:
+        # Update these paths based on your project structure
+        # If Xcode project is in 'ios' folder: "ios/EducationApp.xcworkspace"
+        # If Xcode project is in 'firebase/ios' folder: "firebase/ios/EducationApp.xcworkspace"
+        XCODE_WORKSPACE: "ios/EducationApp.xcworkspace"
+        XCODE_SCHEME: "EducationApp"
+        BUNDLE_ID: "com.company.testFirebase"
+        FIREBASE_APP_ID: "1:947820711834:ios:1e73e3aad4a565045d3423" # Your Firebase App ID
+        FIREBASE_PROJECT_ID: "testfirebase-alantik"
+      xcode: 15.1
+      cocoapods: default
+    scripts:
+      - name: Install dependencies
+        script: |
+          echo "📦 Installing Node.js dependencies..."
+          if [ -d "firebase" ]; then
+            cd firebase
+          fi
+          npm install
+          
+      - name: Copy HTML files
+        script: |
+          echo "📄 Copying HTML files..."
+          if [ -d "firebase" ]; then
+            cd firebase
+          fi
+          node copy-html.js
+          
+      - name: Install CocoaPods dependencies
+        script: |
+          echo "📱 Installing CocoaPods..."
+          # Navigate to directory containing Podfile
+          if [ -f "firebase/Podfile" ]; then
+            cd firebase
+          elif [ -f "Podfile" ]; then
+            # Podfile in root
+            echo "Podfile found in root"
+          else
+            echo "⚠️  Podfile not found. Please ensure Podfile is in the correct location."
+            exit 1
+          fi
+          pod install
+          
+      - name: Set up code signing settings
+        script: |
+          echo "🔐 Setting up code signing..."
+          xcode-project use-profiles
+          
+      - name: Build iOS app
+        script: |
+          echo "🔨 Building iOS app..."
+          xcodebuild clean -workspace "$XCODE_WORKSPACE" \
+                           -scheme "$XCODE_SCHEME" \
+                           -configuration Release
+          
+      - name: Build IPA
+        script: |
+          echo "📦 Creating IPA..."
+          xcode-project build-ipa \
+                      --workspace "$XCODE_WORKSPACE" \
+                      --scheme "$XCODE_SCHEME"
+          
+      - name: Upload to Firebase App Distribution (Optional)
+        script: |
+          echo "🔥 Uploading to Firebase App Distribution..."
+          if [ -n "$FIREBASE_TOKEN" ]; then
+            npm install -g firebase-tools
+            firebase appdistribution:distribute build/*.ipa \
+              --app "$FIREBASE_APP_ID" \
+              --release-notes "Build $(date +%Y-%m-%d-%H%M%S) from Codemagic" \
+              --groups "testers" \
+              --token "$FIREBASE_TOKEN"
+            echo "✅ Uploaded to Firebase App Distribution"
+          else
+            echo "⚠️  FIREBASE_TOKEN not set. Skipping Firebase upload."
+            echo "💡 IPA file is available in build artifacts"
+          fi
+    artifacts:
+      - build/*.ipa
+      - build/*.dSYM.zip
+    publishing:
+      email:
+        recipients:
+          - your-email@example.com
+        notify:
+          success: true
+          failure: true
+

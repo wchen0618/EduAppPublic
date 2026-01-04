@@ -1,0 +1,27 @@
+{
+  "name": "education-app",
+  "version": "1.0.0",
+  "description": "Education App for iOS TestFlight",
+  "main": "index.js",
+  "scripts": {
+    "build:ios": "echo 'iOS build requires macOS/Xcode. Use cloud build service or remote Mac.'",
+    "sync:ios": "npx cap sync ios",
+    "open:ios": "npx cap open ios",
+    "copy:html": "node copy-html.js"
+  },
+  "keywords": [
+    "ios",
+    "testflight",
+    "education"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@capacitor/cli": "^5.5.0"
+  },
+  "dependencies": {
+    "@capacitor/core": "^5.5.0",
+    "@capacitor/ios": "^5.5.0"
+  }
+}
+

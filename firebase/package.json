@@ -1,0 +1,21 @@
+{
+  "name": "education-app-firebase",
+  "version": "1.0.0",
+  "description": "Education App with Firebase App Distribution",
+  "main": "index.js",
+  "scripts": {
+    "copy:html": "node copy-html.js",
+    "setup:firebase": "node setup-firebase.js"
+  },
+  "keywords": [
+    "ios",
+    "firebase",
+    "app-distribution"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "firebase-tools": "^13.0.0"
+  }
+}
+

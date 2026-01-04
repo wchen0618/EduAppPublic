@@ -1,0 +1,43 @@
+# Simplified Codemagic configuration
+# Use this if you want a basic build without Firebase auto-upload
+
+workflows:
+  ios-simple-build:
+    name: iOS Simple Build
+    max_build_duration: 120
+    instance_type: mac_mini_m1
+    environment:
+      groups:
+        - app_store_credentials
+      vars:
+        XCODE_WORKSPACE: "ios/EducationApp.xcworkspace"
+        XCODE_SCHEME: "EducationApp"
+        BUNDLE_ID: "com.company.testFirebase"
+      xcode: 15.1
+      cocoapods: default
+    scripts:
+      - name: Install dependencies
+        script: |
+          cd firebase && npm install && node copy-html.js
+          
+      - name: Build and Archive
+        script: |
+          cd firebase && pod install
+          xcode-project use-profiles
+          xcodebuild archive -workspace "$XCODE_WORKSPACE" \
+                            -scheme "$XCODE_SCHEME" \
+                            -archivePath build/EducationApp.xcarchive
+          
+      - name: Export IPA
+        script: |
+          xcodebuild -exportArchive \
+                    -archivePath build/EducationApp.xcarchive \
+                    -exportPath build \
+                    -exportOptionsPlist firebase/exportOptions.plist
+    artifacts:
+      - build/*.ipa
+    publishing:
+      email:
+        recipients:
+          - your-email@example.com
+

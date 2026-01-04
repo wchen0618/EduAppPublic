@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="Education App" name="apple-mobile-web-app-title"/>
+<title>Education App Home Page</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#5A4FCF", // A deep purple similar to the 'shop' logo
+                        "primary-light": "#7C71F5",
+                        "background-light": "#F3F4F6",
+                        "background-dark": "#121212",
+                        "card-dark": "#1E1E1E",
+                        "surface-dark": "#2C2C2E",
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        DEFAULT: "12px",
+                        'xl': "1rem",
+                        '2xl': "1.5rem",
+                        '3xl': "2rem",
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                    }
+                },
+            },
+        };
+    </script>
+<style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body {
+            min-height: 100dvh;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+        }
+        .iphone-container {
+            max-width: 428px;
+            margin: 0 auto;
+            background: var(--bg-color, #F3F4F6);
+            min-height: 100dvh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        @media (prefers-color-scheme: dark) {
+            .iphone-container {
+                background: #121212;
+            }
+        }
+        .status-bar {
+            padding-top: env(safe-area-inset-top, 0px);
+        }
+        .bottom-nav {
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+    </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100 font-sans antialiased">
+<div class="iphone-container bg-background-light dark:bg-background-dark">
+<div class="status-bar px-6 pt-3 pb-2 flex justify-between items-center text-xs font-semibold text-gray-900 dark:text-gray-100">
+<span>13:35</span>
+<div class="flex items-center space-x-1">
+<span class="material-icons-outlined text-base">signal_cellular_alt</span>
+<span class="material-icons-outlined text-base">wifi</span>
+<span class="material-icons-outlined text-base">battery_full</span>
+</div>
+</div>
+<div class="px-5 py-2">
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-icons-outlined text-gray-400 text-xl group-focus-within:text-primary transition-colors">search</span>
+</div>
+<input class="block w-full pl-12 pr-12 py-3.5 bg-white dark:bg-card-dark border-none rounded-2xl text-sm font-medium shadow-soft placeholder-gray-400 dark:text-white dark:placeholder-gray-500 focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all" placeholder="Search courses, teachers, or subjects..." type="text"/>
+<div class="absolute inset-y-0 right-0 pr-4 flex items-center">
+<button class="text-gray-400 hover:text-primary transition-colors focus:outline-none">
+<span class="material-icons-outlined text-xl">mic</span>
+</button>
+</div>
+</div>
+</div>
+<header class="px-5 py-3 flex justify-between items-center bg-transparent sticky top-0 z-20 backdrop-blur-sm bg-white/70 dark:bg-background-dark/70 transition-colors">
+<h1 class="text-3xl font-display font-bold text-primary tracking-tight">learn</h1>
+<div class="flex items-center space-x-3">
+<button class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 dark:bg-surface-dark text-gray-600 dark:text-gray-300 transition-colors">
+<span class="font-bold text-sm">$</span>
+</button>
+<button class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 dark:bg-surface-dark text-gray-600 dark:text-gray-300 transition-colors relative">
+<span class="material-icons-outlined text-xl">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-surface-dark"></span>
+</button>
+<div class="w-9 h-9 rounded-full overflow-hidden border-2 border-white dark:border-surface-dark shadow-sm">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAslyEHywKoFFf9EyZLuIdX4XuYY3gYddBitQHX4YEv-kk2t2nbLczpz0aBicrz3YbZXTMCQqr9hbL6-RTK0s7tqCc9Q4SkPSIPOU1dtoZoC0AwK1kYFGGh7Yumd64Nq8VlVjmcp_Tkgr3Pk8UR-T9K6PjbH9Wy0uBxGKjXnHEEHfECmH_JIRROHwcROqJeHSgnck1LSTEW9teJLLyulffWSsRwP37lhW352H1tU97AhYUJaSPWdkXR2_8_ZXIUFr0vQaaR0MgAmW8"/>
+</div>
+</div>
+</header>
+<nav class="mt-2 pl-5 overflow-x-auto hide-scrollbar flex space-x-3 pb-4">
+<button class="flex-shrink-0 flex items-center space-x-1.5 px-4 py-2 bg-white dark:bg-card-dark rounded-full border border-gray-200 dark:border-gray-700 shadow-sm active:scale-95 transition-transform">
+<span class="material-icons-outlined text-base text-gray-500 dark:text-gray-400">menu_book</span>
+<span class="text-sm font-semibold text-gray-700 dark:text-gray-200">Subjects</span>
+</button>
+<button class="flex-shrink-0 flex items-center space-x-1.5 px-4 py-2 bg-white dark:bg-card-dark rounded-full border border-gray-200 dark:border-gray-700 shadow-sm active:scale-95 transition-transform">
+<span class="material-icons-outlined text-base text-gray-500 dark:text-gray-400">family_restroom</span>
+<span class="text-sm font-semibold text-gray-700 dark:text-gray-200">Parents</span>
+</button>
+<button class="flex-shrink-0 flex items-center space-x-1.5 px-4 py-2 bg-white dark:bg-card-dark rounded-full border border-gray-200 dark:border-gray-700 shadow-sm active:scale-95 transition-transform">
+<span class="material-icons-outlined text-base text-gray-500 dark:text-gray-400">school</span>
+<span class="text-sm font-semibold text-gray-700 dark:text-gray-200">Teachers</span>
+</button>
+</nav>
+<main class="px-4 space-y-6 pb-24">
+<div class="relative bg-gradient-to-br from-indigo-500 to-purple-700 dark:from-indigo-900 dark:to-purple-900 rounded-3xl p-5 text-white shadow-xl overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+<div class="flex justify-between items-start mb-6 relative z-10">
+<div class="flex items-center space-x-2">
+<span class="text-xl font-bold font-display tracking-wide">SUBJECTS</span>
+</div>
+<button class="text-white/70 hover:text-white">
+<span class="material-icons-outlined">more_horiz</span>
+</button>
+</div>
+<div class="grid grid-cols-3 gap-y-6 gap-x-2 relative z-10 pb-4">
+<div class="flex flex-col items-center gap-3 group cursor-pointer">
+<div class="w-14 h-14 rounded-full bg-white/10 border border-white/20 flex items-center justify-center shadow-lg backdrop-blur-sm group-hover:bg-white/20 transition-all active:scale-95">
+<span class="material-icons-outlined text-2xl text-white">menu_book</span>
+</div>
+<span class="text-xs font-semibold text-white/90 tracking-wide text-center">Curriculum</span>
+</div>
+<a href="sports.html" class="flex flex-col items-center gap-3 group cursor-pointer no-underline">
+<div class="w-14 h-14 rounded-full bg-white/10 border border-white/20 flex items-center justify-center shadow-lg backdrop-blur-sm group-hover:bg-white/20 transition-all active:scale-95">
+<span class="material-icons-outlined text-2xl text-white">sports_basketball</span>
+</div>
+<span class="text-xs font-semibold text-white/90 tracking-wide text-center">Sports</span>
+</a>
+<div class="flex flex-col items-center gap-3 group cursor-pointer">
+<div class="w-14 h-14 rounded-full bg-white/10 border border-white/20 flex items-center justify-center shadow-lg backdrop-blur-sm group-hover:bg-white/20 transition-all active:scale-95">
+<span class="material-icons-outlined text-2xl text-white">music_note</span>
+</div>
+<span class="text-xs font-semibold text-white/90 tracking-wide text-center">Music</span>
+</div>
+<div class="flex flex-col items-center gap-3 group cursor-pointer">
+<div class="w-14 h-14 rounded-full bg-white/10 border border-white/20 flex items-center justify-center shadow-lg backdrop-blur-sm group-hover:bg-white/20 transition-all active:scale-95">
+<span class="material-icons-outlined text-2xl text-white">code</span>
+</div>
+<span class="text-xs font-semibold text-white/90 tracking-wide text-center">Coding</span>
+</div>
+<div class="flex flex-col items-center gap-3 group cursor-pointer">
+<div class="w-14 h-14 rounded-full bg-white/10 border border-white/20 flex items-center justify-center shadow-lg backdrop-blur-sm group-hover:bg-white/20 transition-all active:scale-95">
+<span class="material-icons-outlined text-2xl text-white">calculate</span>
+</div>
+<span class="text-xs font-semibold text-white/90 tracking-wide text-center">Math</span>
+</div>
+<div class="flex flex-col items-center gap-3 group cursor-pointer">
+<div class="w-14 h-14 rounded-full bg-white/10 border border-white/20 flex items-center justify-center shadow-lg backdrop-blur-sm group-hover:bg-white/20 transition-all active:scale-95">
+<span class="material-icons-outlined text-2xl text-white">science</span>
+</div>
+<span class="text-xs font-semibold text-white/90 tracking-wide text-center">Physics</span>
+</div>
+<div class="flex flex-col items-center gap-3 group cursor-pointer">
+<div class="w-14 h-14 rounded-full bg-white/10 border border-white/20 flex items-center justify-center shadow-lg backdrop-blur-sm group-hover:bg-white/20 transition-all active:scale-95">
+<span class="material-icons-outlined text-2xl text-white">emoji_events</span>
+</div>
+<span class="text-xs font-semibold text-white/90 tracking-wide text-center">Competition</span>
+</div>
+<div class="flex flex-col items-center gap-3 group cursor-pointer">
+<div class="w-14 h-14 rounded-full bg-white/10 border border-white/20 flex items-center justify-center shadow-lg backdrop-blur-sm group-hover:bg-white/20 transition-all active:scale-95">
+<span class="material-icons-outlined text-2xl text-white">edit</span>
+</div>
+<span class="text-xs font-semibold text-white/90 tracking-wide text-center">Writing</span>
+</div>
+<div class="flex flex-col items-center gap-3 group cursor-pointer">
+<div class="w-14 h-14 rounded-full bg-white/10 border border-white/20 flex items-center justify-center shadow-lg backdrop-blur-sm group-hover:bg-white/20 transition-all active:scale-95">
+<span class="material-icons-outlined text-2xl text-white">record_voice_over</span>
+</div>
+<span class="text-xs font-semibold text-white/90 tracking-wide text-center">Debate</span>
+</div>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center px-1">
+<h2 class="text-lg font-bold font-display text-gray-900 dark:text-gray-100">Popular Tags</h2>
+<button class="text-primary text-sm font-semibold">View All</button>
+</div>
+<div id="popular-tags-scroll" class="flex space-x-4 overflow-x-auto hide-scrollbar pb-2 -mx-4 px-4 scroll-smooth select-none cursor-grab active:cursor-grabbing" style="scrollbar-width: none; -ms-overflow-style: none;">
+<div class="flex flex-col items-center gap-2 group cursor-pointer min-w-[70px] flex-shrink-0">
+<div class="w-14 h-14 rounded-2xl bg-green-100 dark:bg-green-900/30 flex items-center justify-center shadow-sm active:scale-95 transition-transform border border-green-200 dark:border-green-800">
+<span class="material-icons-outlined text-2xl text-green-600 dark:text-green-400">sports_tennis</span>
+</div>
+<span class="text-xs font-medium text-gray-700 dark:text-gray-300">Tennis</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer min-w-[70px] flex-shrink-0">
+<div class="w-14 h-14 rounded-2xl bg-pink-100 dark:bg-pink-900/30 flex items-center justify-center shadow-sm active:scale-95 transition-transform border border-pink-200 dark:border-pink-800">
+<span class="material-icons-outlined text-2xl text-pink-600 dark:text-pink-400">piano</span>
+</div>
+<span class="text-xs font-medium text-gray-700 dark:text-gray-300">Piano</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer min-w-[70px] flex-shrink-0">
+<div class="w-14 h-14 rounded-2xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center shadow-sm active:scale-95 transition-transform border border-blue-200 dark:border-blue-800">
+<span class="material-icons-outlined text-2xl text-blue-600 dark:text-blue-400">emoji_events</span>
+</div>
+<span class="text-xs font-medium text-gray-700 dark:text-gray-300">USCO</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer min-w-[70px] flex-shrink-0">
+<div class="w-14 h-14 rounded-2xl bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center shadow-sm active:scale-95 transition-transform border border-yellow-200 dark:border-yellow-800">
+<span class="material-icons-outlined text-2xl text-yellow-600 dark:text-yellow-400">terminal</span>
+</div>
+<span class="text-xs font-medium text-gray-700 dark:text-gray-300">Python</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer min-w-[70px] flex-shrink-0">
+<div class="w-14 h-14 rounded-2xl bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center shadow-sm active:scale-95 transition-transform border border-orange-200 dark:border-orange-800">
+<span class="material-icons-outlined text-2xl text-orange-600 dark:text-orange-400">directions_run</span>
+</div>
+<span class="text-xs font-medium text-gray-700 dark:text-gray-300">Running</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer min-w-[70px] flex-shrink-0">
+<div class="w-14 h-14 rounded-2xl bg-green-100 dark:bg-green-900/30 flex items-center justify-center shadow-sm active:scale-95 transition-transform border border-green-200 dark:border-green-800">
+<span class="material-icons-outlined text-2xl text-green-600 dark:text-green-400">sports_tennis</span>
+</div>
+<span class="text-xs font-medium text-gray-700 dark:text-gray-300">Tennis</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer min-w-[70px] flex-shrink-0">
+<div class="w-14 h-14 rounded-2xl bg-pink-100 dark:bg-pink-900/30 flex items-center justify-center shadow-sm active:scale-95 transition-transform border border-pink-200 dark:border-pink-800">
+<span class="material-icons-outlined text-2xl text-pink-600 dark:text-pink-400">piano</span>
+</div>
+<span class="text-xs font-medium text-gray-700 dark:text-gray-300">Piano</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer min-w-[70px] flex-shrink-0">
+<div class="w-14 h-14 rounded-2xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center shadow-sm active:scale-95 transition-transform border border-blue-200 dark:border-blue-800">
+<span class="material-icons-outlined text-2xl text-blue-600 dark:text-blue-400">emoji_events</span>
+</div>
+<span class="text-xs font-medium text-gray-700 dark:text-gray-300">USCO</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer min-w-[70px] flex-shrink-0">
+<div class="w-14 h-14 rounded-2xl bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center shadow-sm active:scale-95 transition-transform border border-yellow-200 dark:border-yellow-800">
+<span class="material-icons-outlined text-2xl text-yellow-600 dark:text-yellow-400">terminal</span>
+</div>
+<span class="text-xs font-medium text-gray-700 dark:text-gray-300">Python</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer min-w-[70px] flex-shrink-0">
+<div class="w-14 h-14 rounded-2xl bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center shadow-sm active:scale-95 transition-transform border border-orange-200 dark:border-orange-800">
+<span class="material-icons-outlined text-2xl text-orange-600 dark:text-orange-400">directions_run</span>
+</div>
+<span class="text-xs font-medium text-gray-700 dark:text-gray-300">Running</span>
+</div>
+</div>
+</div>
+<div class="relative bg-orange-100 dark:bg-orange-900/40 rounded-3xl p-5 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Coffee background" class="w-full h-full object-cover opacity-10 dark:opacity-20 mix-blend-overlay" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnmOnFgGwqoZ1vXyY7Aua5xB5OZXS2lYncV5QM8mGdxr5XSIVEvSX_GcyEKaobleGxREEN1tv-YAvcM1qTIa-E9rfz-Da_m6QtW82-Rv-QEEDx3_G2SVsjxoOmilHWsnWa72gnpEZ67t4nQPtT-uSFlX2TjU_-z5Dk-0tWRF5BneHV1uthlEwZGDfD-4EfS-nh1Y2EJV1VEaSvWn9yhEfiA6QdRoTtC-htqCoAPpqI_J5HF3w6eHdwfrPHeOR_peeM1cBllH2p2xU"/>
+</div>
+<div class="flex justify-between items-center mb-4 relative z-10">
+<h3 class="text-xl font-display font-bold text-orange-900 dark:text-orange-100 tracking-widest uppercase">LINGUA</h3>
+<span class="material-icons-outlined text-orange-800 dark:text-orange-200">more_horiz</span>
+</div>
+<div class="flex space-x-3 overflow-x-auto hide-scrollbar pb-2 relative z-10">
+<div class="flex-shrink-0 w-40 bg-white dark:bg-surface-dark rounded-xl p-3 shadow-sm">
+<div class="h-24 bg-red-100 dark:bg-red-900/30 rounded-lg mb-2 flex items-center justify-center text-4xl">🇪🇸</div>
+<div class="text-sm font-bold text-gray-900 dark:text-white">Spanish A1</div>
+<div class="text-xs text-gray-500 dark:text-gray-400 mt-1">24 Lessons</div>
+<div class="mt-2 text-xs font-semibold text-primary">$12.99</div>
+</div>
+<div class="flex-shrink-0 w-40 bg-white dark:bg-surface-dark rounded-xl p-3 shadow-sm">
+<div class="h-24 bg-blue-100 dark:bg-blue-900/30 rounded-lg mb-2 flex items-center justify-center text-4xl">🇫🇷</div>
+<div class="text-sm font-bold text-gray-900 dark:text-white">French B2</div>
+<div class="text-xs text-gray-500 dark:text-gray-400 mt-1">32 Lessons</div>
+<div class="mt-2 text-xs font-semibold text-primary">$14.99</div>
+</div>
+<div class="flex-shrink-0 w-40 bg-white dark:bg-surface-dark rounded-xl p-3 shadow-sm">
+<div class="h-24 bg-yellow-100 dark:bg-yellow-900/30 rounded-lg mb-2 flex items-center justify-center text-4xl">🇩🇪</div>
+<div class="text-sm font-bold text-gray-900 dark:text-white">German A1</div>
+<div class="text-xs text-gray-500 dark:text-gray-400 mt-1">18 Lessons</div>
+<div class="mt-2 text-xs font-semibold text-primary">$12.99</div>
+</div>
+</div>
+<div class="mt-4 flex justify-between items-center relative z-10">
+<div class="text-sm font-medium text-orange-900 dark:text-orange-100">Explore Language Packs</div>
+<span class="material-icons-outlined text-orange-900 dark:text-orange-100">arrow_forward</span>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-dark rounded-3xl p-5 shadow-soft border border-gray-100 dark:border-gray-800">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center space-x-2">
+<span class="text-xl font-bold font-display tracking-wide text-gray-900 dark:text-white">RYZE<span class="font-light"> MATH</span></span>
+</div>
+<button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+<span class="material-icons-outlined">more_horiz</span>
+</button>
+</div>
+<div class="flex space-x-4">
+<div class="w-1/3 aspect-[3/4] rounded-xl overflow-hidden relative">
+<img alt="Calculus abstract" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTyZAWD4plwm09YdffleCj3WytHpBjDxX3glIMXtJTQ3OUt4SlldvHAvH3ElR7NniiBxZWi_WBZYk4hyTS2jjzVnAXln-km8Fs1A6l2_FiX4rIRhs38OLWBUxvzm9n0s06uztuCeD8svQgM5GwUpW5-md3J-FdSkaiIQW2okpK0bBmN8afuscM3IxSAyWVMOpA4RV0-Qy313R5CkiUVWHB76pYZD2Fo2L-O9H3MdiPQl7PuvjeqT79Mknh2Zv-cvQh5DReoM2K2rE"/>
+<div class="absolute bottom-2 left-2 bg-white/90 dark:bg-black/70 backdrop-blur text-[10px] px-2 py-0.5 rounded font-bold dark:text-white">
+                         $45.00
+                     </div>
+</div>
+<div class="w-2/3 flex flex-col justify-center">
+<h4 class="text-lg font-bold text-gray-900 dark:text-white">Advanced Calculus II</h4>
+<p class="text-sm text-gray-500 dark:text-gray-400 mt-1 line-clamp-2">Master derivatives, integrals, and limits with Professor Nash. Ideal for engineering students.</p>
+<div class="mt-3 flex items-center space-x-2">
+<div class="flex -space-x-2">
+<img alt="Student" class="w-6 h-6 rounded-full border border-white dark:border-surface-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVmRN9z538y0kgRd3W3443t9WacW7ISi6nX3MF9qDAUHZ2g8GaFMOQGvo5WvgJf5y-poAUQ2HpLOx7Mau_MNGlziRy40h5Uc9oAffeAksUmG-MfYt41u6FbnfW9U533-Dcl_fRlRSmIMS8vq1ySK_fspd538Oc1-TIiXcc9xS02wx2phEhVaDPiyeH-WkNRM0xrzpKPgahS_faN5FzytSH1lHjUFx648-bRXdDtU4vhoIQPAnQndalyThFax1WU4qivbCSX68nOn0"/>
+<img alt="Student" class="w-6 h-6 rounded-full border border-white dark:border-surface-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCc78wyE-m70xGl3jbHbWK9qiOjwB7XErj-J01rAoVPQ1wTMwA2GEpls1Y4rKhBTWA9hkBAJs8G2z6f_SgLC2lx8Q17WrzgeE0zIdvzIv5HWiUJjc-QLJDCW40COxnWQWclIjVsp0PYEVUyj-tAW1wmwJklve-VK2LIgw2UEFRA8AwvIJzHaDGM6hBgH2s9A3qD3VGYHNvWQDPtspQ5tSe4SXVEF4OYGUrD0VSXL5XjvmEcdTFQIe-gn-zkwiZ1OH4Qr8ojRcFX5Jo"/>
+<img alt="Student" class="w-6 h-6 rounded-full border border-white dark:border-surface-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDscE79pPUrSxLWUCvqpzOk-RlgGEYDJq3-I6DGI9g0nPc4nWz1CWic5QRr7y3kb4mWhaL1ljwJZrdHbkkFWSS-N_sTAnODGOjTbk8bC7_TmCiFXfP7BG2KWyYnA5ZSDN59pogFdCMaWKC8__b2gejmWkb-xIUghgWf_IHKj9jMnU3Dpo6ReJta37PjeIHzppVva3BI63u2L9g3hoahznWPcCvpJu8NI36GfkIOZtFjN6NOfIv92f_2DVkg-iEwEQAGpE3PkyawwqI"/>
+</div>
+<span class="text-xs text-gray-400">+420 students</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<div class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 bottom-nav" style="bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));">
+<div class="bg-white dark:bg-card-dark rounded-full shadow-xl border border-gray-100 dark:border-gray-700 px-6 py-3 flex items-center space-x-8">
+<button class="text-primary">
+<span class="material-icons-outlined text-2xl">home</span>
+</button>
+<button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors">
+<span class="material-icons-outlined text-2xl">search</span>
+</button>
+<button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors relative">
+<span class="material-icons-outlined text-2xl">school</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+</button>
+<button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors">
+<span class="material-icons-outlined text-2xl">bookmark</span>
+</button>
+<button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors">
+<span class="material-icons-outlined text-2xl">person</span>
+</button>
+</div>
+</div>
+</div>
+
+<script>
+(function() {
+    const scrollContainer = document.getElementById('popular-tags-scroll');
+    if (!scrollContainer) return;
+    
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+    
+    scrollContainer.addEventListener('mousedown', (e) => {
+        isDown = true;
+        scrollContainer.style.cursor = 'grabbing';
+        startX = e.pageX - scrollContainer.offsetLeft;
+        scrollLeft = scrollContainer.scrollLeft;
+        scrollContainer.style.scrollBehavior = 'auto';
+    });
+    
+    scrollContainer.addEventListener('mouseleave', () => {
+        isDown = false;
+        scrollContainer.style.cursor = 'grab';
+        scrollContainer.style.scrollBehavior = 'smooth';
+    });
+    
+    scrollContainer.addEventListener('mouseup', () => {
+        isDown = false;
+        scrollContainer.style.cursor = 'grab';
+        scrollContainer.style.scrollBehavior = 'smooth';
+    });
+    
+    scrollContainer.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - scrollContainer.offsetLeft;
+        const walk = (x - startX) * 2; // Scroll speed multiplier
+        scrollContainer.scrollLeft = scrollLeft - walk;
+    });
+})();
+</script>
+
+</body></html>

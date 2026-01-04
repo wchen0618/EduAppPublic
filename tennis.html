@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="Education App" name="apple-mobile-web-app-title"/>
+<title>Tennis Learning Page</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#84cc16", // Lime green for Tennis theme
+                        "primary-light": "#7C71F5",
+                        "background-light": "#F3F4F6",
+                        "background-dark": "#121212",
+                        "card-dark": "#1E1E1E",
+                        "surface-dark": "#2C2C2E",
+                        "surface-light": "#ffffff",
+                        "text-light": "#1f2937",
+                        "text-dark": "#f9fafb",
+                        "subtext-light": "#6b7280",
+                        "subtext-dark": "#9ca3af",
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        DEFAULT: "12px",
+                        'xl': "1rem",
+                        '2xl': "1.5rem",
+                        '3xl': "2rem",
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    body {
+            min-height: 100dvh;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+        }
+        .iphone-container {
+            max-width: 428px;
+            margin: 0 auto;
+            background: var(--bg-color, #F3F4F6);
+            min-height: 100dvh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        @media (prefers-color-scheme: dark) {
+            .iphone-container {
+                background: #121212;
+            }
+        }
+        .status-bar {
+            padding-top: env(safe-area-inset-top, 0px);
+        }
+        .bottom-nav {
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100 font-sans antialiased">
+<div class="iphone-container bg-background-light dark:bg-background-dark">
+<div class="status-bar px-6 pt-3 pb-2 flex justify-between items-center text-xs font-semibold text-gray-900 dark:text-gray-100">
+<span>14:55</span>
+<div class="flex items-center space-x-1">
+<span class="material-icons-outlined text-base">signal_cellular_alt</span>
+<span class="material-icons-outlined text-base">wifi</span>
+<span class="material-icons-outlined text-base">battery_full</span>
+</div>
+</div>
+<header class="flex items-center bg-background-light dark:bg-background-dark px-5 py-3 justify-between sticky top-0 z-50 backdrop-blur-sm bg-white/70 dark:bg-background-dark/70">
+<a href="sports.html" class="text-gray-900 dark:text-white flex w-10 h-10 shrink-0 items-center justify-center cursor-pointer rounded-full hover:bg-gray-100 dark:hover:bg-surface-dark transition-colors">
+<span class="material-icons-outlined">arrow_back_ios_new</span>
+</a>
+<h1 class="text-gray-900 dark:text-white text-lg font-bold leading-tight flex-1 text-center pr-10">Tennis Learning</h1>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-icons-outlined text-xl">search</span>
+</button>
+<button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-icons-outlined text-xl">person_outline</span>
+</button>
+</div>
+</header>
+<main class="px-4 py-4 pb-24 space-y-4">
+<div class="relative w-full h-48 rounded-xl overflow-hidden shadow-md group">
+<img alt="Tennis court action shot" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDay2hqRVqM8_rlV7gYBwGm7eGmzVgXrWZQi4qzoJYcpRx8sPUuXgLWRrmL2oxpe4QI-GKlW2LtUo8jQAp33JdifgvsQMo4HLTUYCYfZ2HCvTPHLLFxrRFWBwThSFI241z7NA8McGdC_1ZLRBHATxHnTabxoXI2-tfDXPFiqswlwFVj8WnZempViPNNEQtiyaIzNweHjLn40I_MDrfi554Ag1cYrKP1WkKzSx-A4hrXe8RBM5SpUnVqM3pXF1HXXMmF70XbbgGmaxo"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white shadow-lg">
+<span class="material-icons-outlined">sports_tennis</span>
+</div>
+<div>
+<h2 class="text-2xl font-bold text-white tracking-wide">Tennis</h2>
+<p class="text-white/80 text-sm">Master your serve &amp; volley</p>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<article class="bg-white dark:bg-card-dark rounded-xl overflow-hidden shadow-soft border border-gray-100 dark:border-gray-800">
+<div class="px-4 py-3 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center font-bold text-xs border border-orange-200">
+                            TN
+                        </div>
+<span class="text-sm font-medium text-blue-600 dark:text-blue-400">Tennis News</span>
+</div>
+<span class="text-xs text-gray-500 dark:text-gray-400">2 hour(s) ago</span>
+</div>
+<div class="relative aspect-video w-full bg-gray-200 dark:bg-gray-700">
+<img alt="Tennis player serving" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAezC36V7RAYMCWG4sHjWLv05rW1IRDpv54Mt2O8yrkVPvip5oV3cWaRWg26RXwLalCYTptEhs4UfYfeZL7jEcF5lk0Ftna1qt4N-IqgQsNNKTRXoHy0wPY5eXqRVQfVF6XrpgnExJvvOKfqmILUQu9a7TNofEGq9b5NDzo-DgdjE6neGYKvLwLwpsf_HZPKsNAeVwFDW_H7NF7Nh8R-MQ3VCSCRXvrHDCZnoGZNcjDaPfqHgJTCQrovEr6dTafLm4_TD1TeXVAqsg"/>
+</div>
+<div class="p-4">
+<h3 class="text-base font-semibold leading-snug line-clamp-2 text-gray-900 dark:text-white">The Ultimate Guide to Improving Your First Serve Consistency</h3>
+<p class="mt-1 text-sm text-gray-500 dark:text-gray-400 line-clamp-1">Learn the biomechanics behind the perfect toss.</p>
+</div>
+</article>
+<article class="bg-white dark:bg-card-dark rounded-xl overflow-hidden shadow-soft border border-gray-100 dark:border-gray-800">
+<div class="px-4 py-3 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center font-bold text-xs border border-purple-200">
+                            PC
+                        </div>
+<span class="text-sm font-medium text-blue-600 dark:text-blue-400">Pro Coach</span>
+</div>
+<span class="text-xs text-gray-500 dark:text-gray-400">5 hour(s) ago</span>
+</div>
+<div class="relative aspect-video w-full bg-gray-200 dark:bg-gray-700">
+<img alt="Close up of tennis balls" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMhkg7JIYg79teyJyPkEFpqsBetH7j87xMJSox4U9zUlXLHCVkxwsh7dUMUcqDcWiU3Wbpf2sJEixkZ-dBwGfCqd7RwMnRc-LCNZAU-giClscSkd9AvAymnXyvmnkhUvCCsQIKMVIgkytxGBDeNQQIofbvMDkETYWRDQdcWZAS7BX-ZwDQU8MM_TnPCI4pEIkj68IxbwQcPhDN85YxA30e3a9HjxvuAmbAkJ03TfSXVUAJgXpvAEGhdW2AfvYV-OddQA1oEp1EIm8"/>
+</div>
+<div class="p-4">
+<h3 class="text-base font-semibold leading-snug line-clamp-2 text-gray-900 dark:text-white">Equipment Matters: Choosing the Right Strings for Spin</h3>
+<p class="mt-1 text-sm text-gray-500 dark:text-gray-400 line-clamp-1">Polyester vs. Multifilament: What suits your game?</p>
+</div>
+</article>
+<article class="bg-white dark:bg-card-dark rounded-xl overflow-hidden shadow-soft border border-gray-100 dark:border-gray-800">
+<div class="px-4 py-3 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-gray-800 text-white flex items-center justify-center font-bold text-xs">
+<span class="material-icons-outlined text-sm">videocam</span>
+</div>
+<span class="text-sm font-medium text-blue-600 dark:text-blue-400">Match Analysis</span>
+</div>
+<span class="text-xs text-gray-500 dark:text-gray-400">1 day ago</span>
+</div>
+<div class="relative aspect-video w-full bg-gray-200 dark:bg-gray-700">
+<img alt="Woman hitting a backhand" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpAtVk0qMjjPcZDt_GY7nWu_vF3kRFB78jzb8JJnpWWxmd_tVk5ORvKHQ3Ji9H9MR3X6cgXC_27UWoZGWLWv20oWqYKr8WfwoAU3sAg3Kedh-JJXun-eQr2PYJTO6sJUFOpin3XFOYre07Hew0dyeWkCM5QkP0vHz2vz2D2gLZVSfhYtmcT_1FnMnSuM7pAcIlayb9zHnEave7Ur-vW2vQMzi8mAN2DtxwnPaJyUJbUk-wdyQ7EwokH1Zy5jGvECItbbhptWRhjPw"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/20">
+<div class="bg-white/90 dark:bg-black/60 rounded-full p-3 backdrop-blur-sm">
+<span class="material-icons-outlined text-3xl text-primary">play_arrow</span>
+</div>
+</div>
+</div>
+<div class="p-4">
+<h3 class="text-base font-semibold leading-snug line-clamp-2 text-gray-900 dark:text-white">Backhand Breakdown: Single Hand vs. Double Hand</h3>
+<p class="mt-1 text-sm text-gray-500 dark:text-gray-400 line-clamp-1">Watch the slow motion analysis of top ATP players.</p>
+</div>
+</article>
+<article class="bg-white dark:bg-card-dark rounded-xl overflow-hidden shadow-soft border border-gray-100 dark:border-gray-800">
+<div class="px-4 py-3 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-green-100 text-green-600 flex items-center justify-center font-bold text-xs border border-green-200">
+                            DF
+                        </div>
+<span class="text-sm font-medium text-blue-600 dark:text-blue-400">Daily Fitness</span>
+</div>
+<span class="text-xs text-gray-500 dark:text-gray-400">1 day ago</span>
+</div>
+<div class="relative aspect-video w-full bg-gray-200 dark:bg-gray-700">
+<img alt="Athlete training agility" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIH4xat7d7MTzwk_YvwxfKCfuXGNyu8yIQOHi-PofWVjmzypAQnqfHOcQ2CHAjGiVrq3zFMP29aUAwAvZVWu6h5mQBQhVFBw7haD73SSQn3xb3rrS7Lj_dzXteOUdEek8myE1EUfcSjjzmQYU-GhPcz6yrnOJn2NDzKG37fr0H85Pee0g6rIS1Tqu_8WXn_ojUxd9ZAyJ66TuYypf-AJvlOrC5JpfV0BhzcLB2M8BgMnoPlmM0901ByOzeqLFjJGUIMZTWX-XCGEY"/>
+</div>
+<div class="p-4">
+<h3 class="text-base font-semibold leading-snug line-clamp-2 text-gray-900 dark:text-white">5 Footwork Drills to Cover the Court Like a Pro</h3>
+</div>
+</article>
+</div>
+</main>
+<button class="fixed bottom-20 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:bg-opacity-90 transition-all active:scale-95 z-50 bottom-nav" style="bottom: calc(5rem + env(safe-area-inset-bottom, 0px));">
+<span class="material-icons-outlined text-2xl">edit</span>
+</button>
+<!-- BottomNavBar -->
+<div class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 bottom-nav" style="bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));">
+<div class="bg-white dark:bg-card-dark rounded-full shadow-xl border border-gray-100 dark:border-gray-700 px-6 py-3 flex items-center space-x-8">
+<a href="home.html" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors">
+<span class="material-icons-outlined text-2xl">home</span>
+</a>
+<button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors">
+<span class="material-icons-outlined text-2xl">search</span>
+</button>
+<button class="text-primary transition-colors relative">
+<span class="material-icons-outlined text-2xl">school</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+</button>
+<button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors">
+<span class="material-icons-outlined text-2xl">bookmark</span>
+</button>
+<button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors">
+<span class="material-icons-outlined text-2xl">person</span>
+</button>
+</div>
+</div>
+</div>
+
+</body></html>

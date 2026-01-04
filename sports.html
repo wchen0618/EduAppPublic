@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="Education App" name="apple-mobile-web-app-title"/>
+<title>Sports Category Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#5A4FCF",
+                        "primary-light": "#7C71F5",
+                        "background-light": "#F3F4F6",
+                        "background-dark": "#121212",
+                        "card-dark": "#1E1E1E",
+                        "surface-dark": "#2C2C2E",
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        DEFAULT: "12px",
+                        'xl': "1rem",
+                        '2xl': "1.5rem",
+                        '3xl': "2rem",
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body {
+            min-height: 100dvh;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+        }
+        .iphone-container {
+            max-width: 428px;
+            margin: 0 auto;
+            background: var(--bg-color, #F3F4F6);
+            min-height: 100dvh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        @media (prefers-color-scheme: dark) {
+            .iphone-container {
+                background: #121212;
+            }
+        }
+        .status-bar {
+            padding-top: env(safe-area-inset-top, 0px);
+        }
+        .bottom-nav {
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+    </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100 font-sans antialiased">
+<div class="iphone-container bg-background-light dark:bg-background-dark">
+<div class="status-bar px-6 pt-3 pb-2 flex justify-between items-center text-xs font-semibold text-gray-900 dark:text-gray-100">
+<span>13:35</span>
+<div class="flex items-center space-x-1">
+<span class="material-icons-outlined text-base">signal_cellular_alt</span>
+<span class="material-icons-outlined text-base">wifi</span>
+<span class="material-icons-outlined text-base">battery_full</span>
+</div>
+</div>
+<!-- TopAppBar -->
+<div class="flex items-center bg-background-light dark:bg-background-dark px-5 py-3 justify-between sticky top-0 z-50 backdrop-blur-sm bg-white/70 dark:bg-background-dark/70">
+<a href="home.html" class="text-gray-900 dark:text-white flex w-10 h-10 shrink-0 items-center justify-center cursor-pointer rounded-full hover:bg-gray-100 dark:hover:bg-surface-dark transition-colors">
+<span class="material-icons-outlined">arrow_back_ios_new</span>
+</a>
+<h2 class="text-gray-900 dark:text-white text-lg font-bold leading-tight flex-1 text-center pr-10">Sports</h2>
+</div>
+<!-- SearchBar -->
+<div class="px-5 py-2">
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-icons-outlined text-gray-400 text-xl group-focus-within:text-primary transition-colors">search</span>
+</div>
+<input class="block w-full pl-12 pr-12 py-3.5 bg-white dark:bg-card-dark border-none rounded-2xl text-sm font-medium shadow-soft placeholder-gray-400 dark:text-white dark:placeholder-gray-500 focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all" placeholder="Search for a sport..." type="text"/>
+</div>
+</div>
+<!-- Content Area -->
+<main class="px-4 pb-24">
+<div class="py-2">
+<h3 class="text-gray-900 dark:text-white text-base font-bold mb-4">Popular Categories</h3>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+<div class="relative group cursor-pointer overflow-hidden rounded-xl aspect-square shadow-sm transition-transform hover:scale-[1.02] active:scale-95">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Action shot of a soccer game stadium" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCmQH5XeYyig2pvq_4fzcBVjdmIgpxnfmbj46UtWiF9yGNqwK0wSYxDh2x0esaDw2BHm5i6AhcPYVgeXR5X5hKLYkxeQUK_eA_Ezm2hL4FrP9KLvngwhGkZJgLzdvhJhfVX7W43wb-A8DtCDTblPyFqfUzMazjue7PqaDAse4ZLrZm5brl6mpFqJDzqzx2NwovoH4HjvXYyYUX-O_AvZULT5-Z2KrhN7U5NfxSPjAAwAAqPfFFTkVlM2mUEevwC5wOXvvf3Zj18Ya4");'></div>
+<div class="absolute inset-0 flex flex-col justify-end p-4">
+<span class="material-symbols-outlined text-white text-3xl mb-2">sports_soccer</span>
+<p class="text-white text-base font-bold leading-tight">Football</p>
+</div>
+</div>
+<div class="relative group cursor-pointer overflow-hidden rounded-xl aspect-square shadow-sm transition-transform hover:scale-[1.02] active:scale-95">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Basketball hoop outdoors in sunlight" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBtDoagq8CSZ-sXHsKIabMkmOXy9vBLRc9qHkZUON_3ohvQK5i6OJjAYRqD47BkQ9DzarjDlrwRl1TeBRlb4VvKcr4-si09t0aSLvNn8z9PqqfqQbLiX--arJDBAYtn1gSk3o6bOtRJADGbUhrzZZ-77KcuDP3R3a_ZR3G4z9XERV32LiQlhYUMghGbSlokOQSrle0PpGQLTmFRnUmmlxqUcEZWhJrLjLrbYh7yLXXiOU-BSjfJazIXQbkQZ8FoXJaOTt_lp6Uf0VA");'></div>
+<div class="absolute inset-0 flex flex-col justify-end p-4">
+<span class="material-symbols-outlined text-white text-3xl mb-2">sports_basketball</span>
+<p class="text-white text-base font-bold leading-tight">Basketball</p>
+</div>
+</div>
+<a href="tennis.html" class="relative group cursor-pointer overflow-hidden rounded-xl aspect-square shadow-sm transition-transform hover:scale-[1.02] active:scale-95 block no-underline">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Tennis racket and ball on court" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBff6Ax-5LMmjOTmGApuZpnl0zeh-xSBxMj7cjTe2U7syGrmCv-MpHD5Bc8QWjXav5ypMqJcEoHe7L9d8LHUZqOTZ9hblsrIKjb2T7SGj-zTGLm5gppK-Prlna_Jl13EigXfz-dyNpJQNHfrFPE5ws_EcLJCj7LzNJwHJ-Od8RXwi_zz45-PdSiQ3eV8N8J1xe8WRD0Jso9x3-0zzTUCpzHZLMj-jGN-2zBcl-Mz7yKqnb5eirg9sJQ8yfnmTOWuYBBoYkaXXuECjI");'></div>
+<div class="absolute inset-0 flex flex-col justify-end p-4">
+<span class="material-symbols-outlined text-white text-3xl mb-2">sports_tennis</span>
+<p class="text-white text-base font-bold leading-tight">Tennis</p>
+</div>
+</a>
+<div class="relative group cursor-pointer overflow-hidden rounded-xl aspect-square shadow-sm transition-transform hover:scale-[1.02] active:scale-95">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Blue swimming pool water lanes" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuAB7WavLO2eY-l20tu6aYpXMNQZ8xi3yvcw0lOuyIin6-ag7GZjha0JnSPjCduRfq64v-0WbnH65Ltq5g-p8-IPTFextAQDkHF9EwowLYWWuUKnNCxM3dRE4Q71ZUogU8-qLVQJN0ba5LY4J3ee0yzl5BnGSEdkDERhqDJlc66gdfu1EEK4pFLQc8z9JKyzXUlWnzHF8-JN1nms2A_Cmd9GVzBaqx5976XxIf44yBI_tIi1JtZH9iR6WJuQfreoE7jaFY6tlaUx50A");'></div>
+<div class="absolute inset-0 flex flex-col justify-end p-4">
+<span class="material-symbols-outlined text-white text-3xl mb-2">pool</span>
+<p class="text-white text-base font-bold leading-tight">Swimming</p>
+</div>
+</div>
+<div class="relative group cursor-pointer overflow-hidden rounded-xl aspect-square shadow-sm transition-transform hover:scale-[1.02] active:scale-95">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Baseball glove and ball on grass" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuAeAyLyrIwq4p24z0BGB0aRTg8TLOWJYu7Ar-7neo8IAPWxuyb7w3G3PS_lOXSn_mKpK1qPQc8UUaoBFiQuOc6I-9BwE9xccHEawiP6LUJlfyjgl_xR_dkQH07e6NmS_B4PWyNp7QCUjrcdp4eANdWrAXePSKYNDdiBPUF4lzoYyrlGIi-Sx3XclhuFZ35eLS3CVWCOect3eS5m1Gr7wyquVvFvd23615jw-nvBkf-imOJpgcdVdvv2lTzLUnpiCGexNFa6cDJS6oU");'></div>
+<div class="absolute inset-0 flex flex-col justify-end p-4">
+<span class="material-symbols-outlined text-white text-3xl mb-2">sports_baseball</span>
+<p class="text-white text-base font-bold leading-tight">Baseball</p>
+</div>
+</div>
+<div class="relative group cursor-pointer overflow-hidden rounded-xl aspect-square shadow-sm transition-transform hover:scale-[1.02] active:scale-95">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Beach volleyball net and sand" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDpRb-35gdI-QwYYBZD2HRUmq0PELLMxI_o_1E3uQFPM2eGqBpK0svMVTk9JfsqB6Y6Ppv0PNVDAzQWwQ5XOK9bNmO2cr826y0N4jsBhqxcS3m8yIF00z7IZhYSSkRR8yAXImlc1cgPwFId2Dl-45LGvjLv4fPsuF51SfNQY2eZZL7bfyFurRGIfYNw1eg8b20BjCKSMiS6hFV7OgiVzS3ZTDjMbTkhhvdX76g-O3U1PPfNP2DMnUp1MGI5RybKU_59aspX1_NwZs0");'></div>
+<div class="absolute inset-0 flex flex-col justify-end p-4">
+<span class="material-symbols-outlined text-white text-3xl mb-2">sports_volleyball</span>
+<p class="text-white text-base font-bold leading-tight">Volleyball</p>
+</div>
+</div>
+<div class="relative group cursor-pointer overflow-hidden rounded-xl aspect-square shadow-sm transition-transform hover:scale-[1.02] active:scale-95">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Green golf course fairway" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBOOtmVveysVnIGbSVbApegUnUgyB9TI7NPKJfG6kF0PmY3eW1XWiXNCr7Z5_tZZ4EZKIi3OiAlzVQHrUKE9vCuMnldCHfhwHDPlbaRYzNVWE0MxDwAhNtkgFbhIvn6mQDoB7E-3nVWKilNOqXcZfnhjWBh7mcQcYjIfySve4AlitBgXe6UV6vJB3H5FlWyVnYNQOlGGERr_I0axsJsqWONHqGEQceyKkMgu_dLmjsobo6bcN7pxKATP-EWOKdB1yVZA6J20Lf8QPo");'></div>
+<div class="absolute inset-0 flex flex-col justify-end p-4">
+<span class="material-symbols-outlined text-white text-3xl mb-2">golf_course</span>
+<p class="text-white text-base font-bold leading-tight">Golf</p>
+</div>
+</div>
+<div class="relative group cursor-pointer overflow-hidden rounded-xl aspect-square shadow-sm transition-transform hover:scale-[1.02] active:scale-95">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Runner's shoes on asphalt track" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBdorQFBYLBsJjx1ZxUQp_K2fD0LSoO045FtG3wGtC81S-Wke_lAbqJXLfocvNsx2HDUxhZcAVtgB953jC76SjVJZrMu6lpn0fb8FwscVKIbF73zP086o0RsQ21OkjaeKx1_aSuJg3RAw-CRP2P6QSXL4Z4MrNJ8Rh3Uxq07w_Y5PBhFUfsBuS06QQnSVdNuVHF4wkvFO7gKqYOqAbxfKbkPfYeKHKMTOYd3gp45lMGmoOma4-XPYKSJOFiCS3waqW36r3Azc5QQ3s");'></div>
+<div class="absolute inset-0 flex flex-col justify-end p-4">
+<span class="material-symbols-outlined text-white text-3xl mb-2">directions_run</span>
+<p class="text-white text-base font-bold leading-tight">Running</p>
+</div>
+</div>
+<div class="relative group cursor-pointer overflow-hidden rounded-xl aspect-square shadow-sm transition-transform hover:scale-[1.02] active:scale-95">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Road bike wheel on street" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuB_2fphWHdiUACplqTuKgdbXAOuqDd8eApTzt50Uj5uJEDKQq-V4lBJUWRRv1bJDCmUuBzuLJNY5yNqoR9YsghKZO8P5Z_ra0Q3TFXoyWTE2T0EfeOVw8Yk1R_4uOoDhFAIkKOCFa9FjmMceqLXct2Wf-DW17WXNhqDOoTEKj9j3mqRFUjLM1pDFW0ssbH_CwlHMk6mwGRxMklaHrMA8Q_3P9bR7FaKLOclZ32ezoBJ-P2XVUEE21Wz7bpYMsA_yog_5Bb_L1PsWrE");'></div>
+<div class="absolute inset-0 flex flex-col justify-end p-4">
+<span class="material-symbols-outlined text-white text-3xl mb-2">directions_bike</span>
+<p class="text-white text-base font-bold leading-tight">Cycling</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<div class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 bottom-nav" style="bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));">
+<div class="bg-white dark:bg-card-dark rounded-full shadow-xl border border-gray-100 dark:border-gray-700 px-6 py-3 flex items-center space-x-8">
+<a href="home.html" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors">
+<span class="material-icons-outlined text-2xl">home</span>
+</a>
+<button class="text-primary transition-colors">
+<span class="material-icons-outlined text-2xl">search</span>
+</button>
+<button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors relative">
+<span class="material-icons-outlined text-2xl">school</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+</button>
+<button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors">
+<span class="material-icons-outlined text-2xl">bookmark</span>
+</button>
+<button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors">
+<span class="material-icons-outlined text-2xl">person</span>
+</button>
+</div>
+</div>
+</div>
+
+</body></html>
